@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bantuan & Kontak — ReizyySport</title>
+    <meta name="description" content="Pertanyaan umum dan formulir kontak ReizyySport.">
+    <meta name="theme-color" content="#07080F">
+    <link rel="icon" type="image/svg+xml" href="pict/logo/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="about-page-body">
+    <div class="ambient-canvas" aria-hidden="true"><span class="mesh-orb orb-1"></span><span class="mesh-orb orb-2"></span><span class="mesh-orb orb-3"></span></div>
+
+    <header class="island-header-wrap">
+        <nav class="topbar-pill compact-island" aria-label="Navigasi halaman bantuan">
+            <a href="index.html" class="island-brand link-reset">
+                <img src="pict/logo/logo.svg" alt="ReizyySport" class="brand-logo" onerror="this.style.display='none'">
+                <div class="brand-title"><h1>REIZYY<span>SPORT</span></h1><small>Bantuan & Kontak</small></div>
+            </a>
+            <div class="island-controls">
+                <a href="index.html" class="island-action-btn"><i class="fa-solid fa-store"></i><span>Buka Kasir</span></a>
+                <a href="tentang.html" class="island-circle-btn" title="Tentang" aria-label="Tentang"><i class="fa-solid fa-circle-info"></i></a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="about-island-container">
+        <section class="contact-grid">
+            <div class="contact-faq">
+                <header class="section-head">
+                    <h2><i class="fa-solid fa-circle-question"></i> Pertanyaan umum</h2>
+                    <p>Jawaban cepat sebelum kamu menghubungi kami.</p>
+                </header>
+                <div class="faq-list">
+                    <article class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Apakah pembeli harus punya akun?<i class="fa-solid fa-plus"></i></button>
+                        <div class="faq-a" hidden><p>Tidak. Pilih produk, isi nama, lalu kirim ke antrean lewat Mode Tamu. Pembayaran diselesaikan kasir.</p></div></article>
+                    <article class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Metode pembayaran apa yang tersedia?<i class="fa-solid fa-plus"></i></button>
+                        <div class="faq-a" hidden><p>Tunai dengan hitung kembalian otomatis, dan QRIS sesuai nominal tagihan.</p></div></article>
+                    <article class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Bagaimana cara masuk sebagai admin?<i class="fa-solid fa-plus"></i></button>
+                        <div class="faq-a" hidden><p>Tekan tombol Masuk Admin di halaman kasir. Akun admin dibuat pemilik toko lewat Firebase Console, jadi tidak ada pendaftaran di aplikasi.</p></div></article>
+                    <article class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Di mana data pesanan disimpan?<i class="fa-solid fa-plus"></i></button>
+                        <div class="faq-a" hidden><p>Di Firebase Realtime Database, jadi pesanan dari HP pelanggan langsung muncul di layar kasir. Bila Firebase belum diisi di script.js, data hanya tersimpan di browser ini (localStorage).</p></div></article>
+                    <article class="faq-item"><button type="button" class="faq-q" aria-expanded="false">Pesan dari formulir ini dikirim ke mana?<i class="fa-solid fa-plus"></i></button>
+                        <div class="faq-a" hidden><p>Ke email admin toko dan ke Kotak Masuk Admin di aplikasi kasir (Kelola toko → Pesan Masuk). Admin membalas lewat email yang kamu isi.</p></div></article>
+                </div>
+            </div>
+
+            <form class="glass-panel form-stack" id="contactForm" novalidate aria-label="Formulir kontak">
+                <h3><i class="fa-solid fa-envelope-open-text"></i> Kirim pesan</h3>
+                <div class="form-group"><label for="cName">Nama</label><input class="glass-input" id="cName" autocomplete="name" maxlength="60" placeholder="Nama kamu"><small class="error-hint" id="errCName" hidden></small></div>
+                <div class="form-group"><label for="cEmail">Email</label><input class="glass-input" id="cEmail" type="email" autocomplete="email" placeholder="nama@email.com"><small class="error-hint" id="errCEmail" hidden></small></div>
+                <div class="form-group"><label for="cTopic">Topik</label>
+                    <select class="glass-input" id="cTopic"><option value="">Pilih topik…</option><option>Pesanan</option><option>Pembayaran</option><option>Produk</option><option>Lainnya</option></select>
+                    <small class="error-hint" id="errCTopic" hidden></small></div>
+                <div class="form-group"><label for="cMessage">Pesan</label><textarea class="glass-input" id="cMessage" rows="4" maxlength="1000" placeholder="Ceritakan kebutuhanmu"></textarea><small class="error-hint" id="errCMessage" hidden></small></div>
+                <button type="submit" class="island-action-btn full"><i class="fa-solid fa-paper-plane"></i> Kirim pesan</button>
+                <p class="muted-note contact-dest" id="contactDest"></p>
+                <p class="muted-note">Terkirim dari perangkat ini: <strong id="sentCount">0</strong></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="island-page-footer"><p>&copy; 2026 <strong>ReizyySport</strong> — Individual Business Web Application Project</p></footer>
+
+    <div class="island-toast" id="islandToast" data-type="success" role="status" aria-live="polite"><i id="toastIcon" class="fa-solid fa-circle-check"></i><span id="toastMessage"></span></div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

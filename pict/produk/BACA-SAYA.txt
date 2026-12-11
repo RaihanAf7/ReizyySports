@@ -1,0 +1,14 @@
+FOLDER GAMBAR PRODUK — ReizyySport
+=================================
+Struktur (sesuai kategori di aplikasi):
+  pict/produk/apparel/    jersey, sepatu-lari, sepatu-futsal, celana-training
+  pict/produk/alat/       bola-futsal, bola-basket, bola-voli, raket-badminton,
+                          shuttlecock, dumbbell, matras-yoga, tali-skipping
+  pict/produk/aksesoris/  botol-minum, kaos-kaki, tas-gym, kacamata-renang, deker
+
+Mengganti dengan foto asli:
+  1. Siapkan foto PNG latar transparan, persegi (disarankan 800 x 800 px, < 200 KB).
+  2. Simpan dengan NAMA FILE YANG SAMA, timpa file lama.
+  3. Muat ulang halaman (Ctrl + F5). Tidak perlu mengubah kode.
+Pakai foto milik sendiri / berlisensi bebas (mis. Unsplash, Pexels, foto produk dari supplier).
+Bila sebuah file hilang, kartu otomatis kembali menampilkan ikon.

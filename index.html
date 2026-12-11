@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ReizyySport — Kasir Perlengkapan Olahraga</title>
+    <meta name="description" content="Kasir digital perlengkapan olahraga: pilih menu, masuk antrean, bayar tunai atau QRIS.">
+    <meta name="theme-color" content="#07080F">
+    <link rel="icon" type="image/svg+xml" href="pict/logo/logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body data-role="guest">
+
+    <div class="splash" aria-hidden="true">
+        <div class="splash-island">
+            <img src="pict/logo/logo.svg" alt="" class="splash-logo" onerror="this.style.display='none'">
+            <h2>REIZYY<span>SPORT</span></h2>
+            <p>Menyiapkan lintasan…</p>
+            <div class="splash-bar"></div>
+        </div>
+    </div>
+
+    <div class="ambient-canvas" aria-hidden="true">
+        <span class="mesh-orb orb-1"></span><span class="mesh-orb orb-2"></span><span class="mesh-orb orb-3"></span>
+    </div>
+
+    <div class="app-shell">
+        <header class="island-header-wrap">
+            <nav class="topbar-pill" aria-label="Navigasi utama">
+                <a href="index.html" class="island-brand link-reset">
+                    <img src="pict/logo/logo.svg" alt="ReizyySport" class="brand-logo" onerror="this.style.display='none'">
+                    <div class="brand-title">
+                        <h1>REIZYY<span>SPORT</span></h1>
+                        <small id="islandSubStatus">Mode Tamu</small>
+                    </div>
+                </a>
+
+                <div class="island-nav" role="tablist">
+                    <a href="#" class="nav-link active" data-page="menu-page"><i class="fa-solid fa-store"></i> Menu</a>
+                    <a href="#" class="nav-link" data-page="pending-page"><i class="fa-solid fa-hourglass-half"></i> Antrean <em class="nav-badge" id="pendingBadge" hidden>0</em></a>
+                    <a href="#" class="nav-link admin-only" data-page="history-page" hidden><i class="fa-solid fa-receipt"></i> Riwayat</a>
+                    <a href="#" class="nav-link admin-only" data-page="report-page" hidden><i class="fa-solid fa-chart-line"></i> Laporan</a>
+                    <a href="#" class="nav-link admin-only" data-page="settings-page" hidden><i class="fa-solid fa-gear"></i> Kelola</a>
+                </div>
+
+                <div class="island-controls">
+                    <span class="island-live-sensor"><i class="sensor-pulse"></i><span id="dateDisplay">--</span></span>
+                    <span class="role-pill" id="roleBadge"><i class="fa-solid fa-user"></i><span id="roleLabel">Tamu</span></span>
+                    <button type="button" class="island-action-btn" id="btnGoAdminLogin"><i class="fa-solid fa-shield-halved"></i><span>Masuk Admin</span></button>
+                    <button type="button" class="island-action-btn secondary" id="btnAdminLogout" hidden><i class="fa-solid fa-right-from-bracket"></i><span>Keluar</span></button>
+                    <button type="button" class="island-circle-btn" id="btnThemeToggle" aria-label="Ganti tema"><i id="themeToggleIcon" class="fa-solid fa-sun"></i></button>
+                    <a href="kontak.html" class="island-circle-btn" title="Bantuan & Kontak" aria-label="Bantuan & Kontak"><i class="fa-solid fa-headset"></i></a>
+                    <a href="tentang.html" class="island-circle-btn" title="Tentang" aria-label="Tentang"><i class="fa-solid fa-circle-info"></i></a>
+                </div>
+            </nav>
+        </header>
+
+        <div class="workspace-container">
+            <main class="main-stage">
+
+                <!-- MENU -->
+                <section class="page-content active" id="menu-page" aria-label="Katalog produk">
+                    <div class="track-hero">
+                        <div class="track-hero-copy">
+                            <span class="dock-tag">Toko perlengkapan olahraga</span>
+                            <h2>Pilih perlengkapan, langsung masuk antrean.</h2>
+                            <p>Tanpa akun. Tap produk, isi nama, kirim. Kasir yang menyelesaikan pembayaran.</p>
+                        </div>
+                        <dl class="track-stats">
+                            <div><dt>Produk</dt><dd id="heroProductCount" data-count="0">0</dd></div>
+                            <div><dt>Antrean</dt><dd id="heroQueueCount" data-count="0">0</dd></div>
+                        </dl>
+                    </div>
+
+                    <div class="event-banner" id="eventBanner" hidden><i class="fa-solid fa-bolt"></i><span></span></div>
+
+                    <div class="control-island-strip">
+                        <div class="search-capsule">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="searchInput" placeholder="Cari jersey, sepatu, bola…" aria-label="Cari produk" autocomplete="off">
+                            <button type="button" class="clear-search-btn" id="btnClearSearch" hidden aria-label="Hapus pencarian">&times;</button>
+                        </div>
+                        <div class="category-capsules" id="categoryContainer">
+                            <button type="button" class="cat-btn active" data-category="all">Semua</button>
+                            <button type="button" class="cat-btn" data-category="apparel"><i class="fa-solid fa-shirt"></i> Apparel</button>
+                            <button type="button" class="cat-btn" data-category="alat"><i class="fa-solid fa-dumbbell"></i> Alat</button>
+                            <button type="button" class="cat-btn" data-category="aksesoris"><i class="fa-solid fa-bottle-water"></i> Aksesoris</button>
+                        </div>
+                    </div>
+                    <div class="menu-grid" id="menuGrid" style="margin-top:16px"></div>
+                </section>
+
+                <!-- ANTREAN -->
+                <section class="page-content" id="pending-page" aria-label="Antrean pesanan">
+                    <header class="section-head">
+                        <h2><i class="fa-solid fa-hourglass-half"></i> Antrean pesanan</h2>
+                        <p>Tamu melihat pesanan dari perangkatnya sendiri. Admin melihat semua antrean dan memprosesnya.</p>
+                    </header>
+                    <div class="pending-grid" id="pendingOrdersGrid"></div>
+                </section>
+
+                <!-- RIWAYAT -->
+                <section class="page-content admin-only" id="history-page" hidden aria-label="Riwayat transaksi">
+                    <header class="section-head flex-between">
+                        <div><h2><i class="fa-solid fa-receipt"></i> Riwayat transaksi</h2><p>Semua pembayaran yang sudah selesai.</p></div>
+                        <div class="head-actions"><button type="button" class="island-action-btn success" id="btnExportXLSX"><i class="fa-solid fa-file-excel"></i> Ekspor Excel</button><button type="button" class="island-action-btn secondary" id="btnExportCSV"><i class="fa-solid fa-table"></i> Tabel Berwarna</button><button type="button" class="island-action-btn secondary" id="btnExportRawCSV"><i class="fa-solid fa-file-csv"></i> CSV Mentah</button></div>
+                    </header>
+                    <div class="glass-table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>ID</th><th>Waktu</th><th>Pelanggan</th><th>Tipe</th><th>Metode</th><th>Total</th><th></th></tr></thead>
+                            <tbody id="historyTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- LAPORAN -->
+                <section class="page-content admin-only" id="report-page" hidden aria-label="Laporan omzet">
+                    <header class="section-head"><h2><i class="fa-solid fa-chart-line"></i> Laporan omzet</h2><p>Ringkasan penjualan dan produk terlaris.</p></header>
+                    <div class="kpi-island-grid">
+                        <div class="kpi-island"><div class="kpi-icon"><i class="fa-solid fa-sack-dollar"></i></div><div><small>Total omzet</small><h3 id="statTotalRevenue">Rp 0</h3></div></div>
+                        <div class="kpi-island"><div class="kpi-icon"><i class="fa-solid fa-bag-shopping"></i></div><div><small>Transaksi</small><h3 id="statTotalOrders">0</h3></div></div>
+                        <div class="kpi-island"><div class="kpi-icon"><i class="fa-solid fa-trophy"></i></div><div><small>Terlaris</small><h3 id="statTopProduct" style="font-size:1.05rem">-</h3></div></div>
+                    </div>
+                    <div class="glass-table-wrap">
+                        <table class="data-table">
+                            <thead><tr><th>Produk</th><th>Kategori</th><th>Terjual</th><th>Pendapatan</th></tr></thead>
+                            <tbody id="reportTableBody"></tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- KELOLA -->
+                <section class="page-content admin-only" id="settings-page" hidden aria-label="Kelola toko">
+                    <header class="section-head">
+                        <h2><i class="fa-solid fa-gear"></i> Kelola toko</h2>
+                        <p>Atur profil, produk, pajak, struk, suara, event, dan data toko.</p>
+                    </header>
+                    <div class="settings-hub">
+                        <nav class="set-menu" aria-label="Menu pengaturan">
+                            <button type="button" class="set-tab active" data-panel="set-profile"><i class="fa-solid fa-store"></i> Profil Toko</button>
+                            <button type="button" class="set-tab" data-panel="set-products"><i class="fa-solid fa-boxes-stacked"></i> Kelola Produk</button>
+                            <button type="button" class="set-tab" data-panel="set-inbox"><i class="fa-solid fa-inbox"></i> Pesan Masuk <em class="nav-badge" id="inboxBadge" hidden>0</em></button>
+                            <button type="button" class="set-tab" data-panel="set-tax"><i class="fa-solid fa-percent"></i> Pajak &amp; Biaya</button>
+                            <button type="button" class="set-tab" data-panel="set-receipt"><i class="fa-solid fa-print"></i> Struk &amp; Printer</button>
+                            <button type="button" class="set-tab" data-panel="set-sound"><i class="fa-solid fa-volume-high"></i> Suara &amp; Antrean</button>
+                            <button type="button" class="set-tab" data-panel="set-event"><i class="fa-solid fa-flag-checkered"></i> Status Event</button>
+                            <button type="button" class="set-tab" data-panel="set-data"><i class="fa-solid fa-database"></i> Manajemen Data</button>
+                        </nav>
+
+                        <div class="set-stage">
+                            <div class="set-panel glass-panel form-stack active" id="set-profile">
+                                <h3><i class="fa-solid fa-store"></i> Profil toko</h3>
+                                <div class="form-group"><label for="cfgStoreName">Nama toko</label><input class="glass-input" id="cfgStoreName"></div>
+                                <div class="form-group"><label for="cfgCashierName">Nama admin</label><input class="glass-input" id="cfgCashierName"></div>
+                                <div class="form-group"><label for="cfgAddress">Alamat</label><input class="glass-input" id="cfgAddress"></div>
+                                <div class="form-group"><label for="cfgPhone">Nomor telepon / WhatsApp</label><input class="glass-input" id="cfgPhone" inputmode="tel" placeholder="Contoh: 0812-3456-7890"></div>
+                                <button type="button" class="island-action-btn full success" data-save><i class="fa-solid fa-floppy-disk"></i> Simpan pengaturan</button>
+                            </div>
+
+                            <div class="set-panel glass-panel" id="set-products">
+                                <div class="set-panel-head">
+                                    <h3><i class="fa-solid fa-boxes-stacked"></i> Kelola produk</h3>
+                                    <button type="button" class="island-action-btn" id="btnOpenAddProduct"><i class="fa-solid fa-plus"></i> Tambah produk</button>
+                                </div>
+                                <div class="glass-table-wrap">
+                                    <table class="data-table">
+                                        <thead><tr><th>Produk</th><th>Kategori</th><th>Harga</th><th></th></tr></thead>
+                                        <tbody id="adminCatalogTableBody"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="set-panel glass-panel" id="set-inbox">
+                                <div class="set-panel-head">
+                                    <h3><i class="fa-solid fa-inbox"></i> Pesan masuk</h3>
+                                    <span class="muted-note" id="inboxCount"></span>
+                                </div>
+                                <p class="muted-note" style="margin-bottom:12px;">Pesan dari halaman Bantuan &amp; Kontak. Tombol Balas membuka aplikasi email dengan alamat pengirim.</p>
+                                <div class="admin-requests" id="inboxList"></div>
+                            </div>
+
+                            <div class="set-panel glass-panel form-stack" id="set-tax">
+                                <h3><i class="fa-solid fa-percent"></i> Pajak &amp; biaya</h3>
+                                <div class="form-group"><label for="cfgTaxRate">Pajak PPN (%)</label><input class="glass-input" id="cfgTaxRate" type="number" min="0" max="50" step="0.5"></div>
+                                <div class="form-group"><label for="cfgServiceRate">Biaya layanan (%)</label><input class="glass-input" id="cfgServiceRate" type="number" min="0" max="30" step="0.5"></div>
+                                <div class="form-group"><label for="cfgRounding">Pembulatan total</label>
+                                    <select class="glass-input" id="cfgRounding"><option value="0">Tanpa pembulatan</option><option value="100">Ke atas Rp 100</option><option value="500">Ke atas Rp 500</option><option value="1000">Ke atas Rp 1.000</option></select></div>
+                                <p class="muted-note">Urutan hitung: subtotal, diskon event, pajak, biaya layanan, lalu pembulatan.</p>
+                                <button type="button" class="island-action-btn full success" data-save><i class="fa-solid fa-floppy-disk"></i> Simpan pengaturan</button>
+                            </div>
+
+                            <div class="set-panel glass-panel form-stack" id="set-receipt">
+                                <h3><i class="fa-solid fa-print"></i> Struk &amp; printer</h3>
+                                <div class="form-group"><label for="cfgReceiptFooter">Pesan di bawah struk</label><input class="glass-input" id="cfgReceiptFooter" maxlength="80"></div>
+                                <div class="form-group"><label for="cfgReceiptWidth">Lebar kertas thermal</label>
+                                    <select class="glass-input" id="cfgReceiptWidth"><option value="80">80 mm (standar)</option><option value="58">58 mm (kecil)</option></select></div>
+                                <label class="switch-row"><span>Tampilkan alamat &amp; telepon di struk</span><span class="switch"><input type="checkbox" id="cfgShowAddress"><i></i></span></label>
+                                <label class="switch-row"><span>Cetak otomatis setelah pembayaran</span><span class="switch"><input type="checkbox" id="cfgAutoPrint"><i></i></span></label>
+                                <button type="button" class="island-action-btn full success" data-save><i class="fa-solid fa-floppy-disk"></i> Simpan pengaturan</button>
+                            </div>
+
+                            <div class="set-panel glass-panel form-stack" id="set-sound">
+                                <h3><i class="fa-solid fa-volume-high"></i> Suara &amp; antrean</h3>
+                                <label class="switch-row"><span>Efek suara (klik, keranjang, bayar)</span><span class="switch"><input type="checkbox" id="cfgSfxOn"><i></i></span></label>
+                                <div class="form-group"><label for="cfgSfxVolume">Volume <strong id="sfxVolLabel">70%</strong></label><input type="range" class="range-input" id="cfgSfxVolume" min="0" max="100" step="5"></div>
+                                <label class="switch-row"><span>Bunyi lonceng saat ada antrean baru</span><span class="switch"><input type="checkbox" id="cfgQueueAlert"><i></i></span></label>
+                                <button type="button" class="island-action-btn secondary full" id="btnTestSfx"><i class="fa-solid fa-play"></i> Tes suara</button>
+                                <button type="button" class="island-action-btn full success" data-save><i class="fa-solid fa-floppy-disk"></i> Simpan pengaturan</button>
+                            </div>
+
+                            <div class="set-panel glass-panel form-stack" id="set-event">
+                                <h3><i class="fa-solid fa-flag-checkered"></i> Status event</h3>
+                                <div class="event-status is-off" id="eventStatusBadge"></div>
+                                <label class="switch-row"><span>Aktifkan event / promo</span><span class="switch"><input type="checkbox" id="cfgEventActive"><i></i></span></label>
+                                <div class="form-group"><label for="cfgEventName">Nama event</label><input class="glass-input" id="cfgEventName" maxlength="40" placeholder="Contoh: Promo Akhir Tahun"></div>
+                                <div class="form-group"><label for="cfgEventDiscount">Diskon otomatis (%)</label><input class="glass-input" id="cfgEventDiscount" type="number" min="0" max="90"></div>
+                                <button type="button" class="island-action-btn full success" data-save><i class="fa-solid fa-floppy-disk"></i> Simpan pengaturan</button>
+                            </div>
+
+                            <div class="set-panel glass-panel form-stack" id="set-data">
+                                <h3><i class="fa-solid fa-database"></i> Manajemen data</h3>
+                                <div class="db-status-line"><i class="sensor-pulse" id="dbDot"></i><span id="dbStatusText"></span></div>
+                                <button type="button" class="island-action-btn secondary full" id="btnBackupData"><i class="fa-solid fa-download"></i> Backup data (.json)</button>
+                                <label class="island-action-btn secondary full" for="restoreFile"><i class="fa-solid fa-upload"></i> Pulihkan dari backup</label>
+                                <input type="file" id="restoreFile" accept="application/json,.json" hidden>
+                                <button type="button" class="island-action-btn danger full" id="btnResetCatalog"><i class="fa-solid fa-rotate-left"></i> Kembalikan katalog awal</button>
+                                <button type="button" class="island-action-btn danger full" id="btnResetSettings"><i class="fa-solid fa-sliders"></i> Reset pengaturan</button>
+                                <button type="button" class="island-action-btn danger full" id="btnClearOrders"><i class="fa-solid fa-trash"></i> Kosongkan riwayat transaksi</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <!-- KERANJANG -->
+            <aside class="order-dock" id="cartSection" aria-label="Keranjang">
+                <div class="dock-pill-indicator"></div>
+                <div class="dock-title-row">
+                    <h2><i class="fa-solid fa-basket-shopping"></i> Keranjang</h2>
+                    <div class="dock-header-btns">
+                        <button type="button" class="island-circle-btn sm" id="btnClearCart" aria-label="Kosongkan keranjang"><i class="fa-solid fa-trash"></i></button>
+                        <button type="button" class="island-circle-btn sm mobile-only" id="mobileCloseCart" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+                    </div>
+                </div>
+                <div class="dock-customer-form">
+                    <div class="form-group">
+                        <label for="customerName">Nama pelanggan <span class="req">*</span></label>
+                        <input class="glass-input" id="customerName" placeholder="Contoh: Budi" autocomplete="off">
+                        <small class="error-hint" id="customerError" hidden>Nama minimal 2 huruf.</small>
+                    </div>
+                    <div class="segment-control" id="orderTypeGroup">
+                        <button type="button" class="type-btn active" data-type="Umum">Umum</button>
+                        <button type="button" class="type-btn" data-type="Member">Member</button>
+                        <button type="button" class="type-btn" data-type="Tim">Tim</button>
+                    </div>
+                </div>
+                <div class="dock-items-list" id="cartItems"></div>
+                <div class="dock-footer">
+                    <div class="price-row"><span>Subtotal</span><strong id="subtotal">Rp 0</strong></div>
+                    <div class="price-row is-discount" id="rowDiscount" hidden><span></span><strong></strong></div>
+                    <div class="price-row"><span id="taxLabel">Pajak (0%)</span><strong id="tax">Rp 0</strong></div>
+                    <div class="price-row" id="rowService" hidden><span></span><strong></strong></div>
+                    <div class="price-row" id="rowRounding" hidden><span></span><strong></strong></div>
+                    <div class="price-row grand"><span>Total</span><strong id="grandTotal">Rp 0</strong></div>
+                    <p class="guest-note"><i class="fa-solid fa-circle-info"></i> Mode Tamu: pesananmu dikirim ke antrean dan dibayar di kasir.</p>
+                    <div class="dock-cta-grid">
+                        <button type="button" class="btn-dock-hold" id="btnHoldOrder" disabled><i class="fa-solid fa-paper-plane"></i> Kirim ke Antrean</button>
+                        <button type="button" class="btn-dock-pay" id="btnCheckout" disabled><i class="fa-solid fa-credit-card"></i> Bayar</button>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <div class="mobile-backdrop" id="mobileBackdrop"></div>
+    <button type="button" class="mobile-cart-island" id="mobileCartToggle"><i class="fa-solid fa-basket-shopping"></i> Keranjang <strong id="mobileCartCount">0</strong></button>
+
+    <!-- MODAL: LOGIN ADMIN -->
+    <div class="modal-overlay" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+        <div class="island-modal-card auth-modal">
+            <div class="modal-top-notch"></div>
+            <div class="modal-header">
+                <h3 id="authTitle"><i class="fa-solid fa-shield-halved"></i> Login Admin</h3>
+                <button type="button" class="modal-close" data-close="authModal" aria-label="Tutup">&times;</button>
+            </div>
+            <div class="auth-feedback" id="authFeedback" hidden></div>
+
+            <form id="adminLoginForm" class="auth-form-box active" novalidate>
+                <div class="form-group">
+                    <label for="loginEmail">Email admin</label>
+                    <div class="input-icon-wrap"><i class="fa-solid fa-envelope"></i>
+                        <input type="email" id="loginEmail" class="glass-input" placeholder="admin@reizyy.com" autocomplete="email"></div>
+                    <small class="error-hint" id="errLoginEmail" hidden></small>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Kata sandi</label>
+                    <div class="input-icon-wrap"><i class="fa-solid fa-lock"></i>
+                        <input type="password" id="loginPassword" class="glass-input" placeholder="Minimal 6 karakter" autocomplete="current-password">
+                        <button type="button" class="eye-toggle" data-input="loginPassword" aria-label="Tampilkan sandi"><i class="fa-solid fa-eye"></i></button></div>
+                    <small class="error-hint" id="errLoginPass" hidden></small>
+                </div>
+                <button type="submit" class="island-action-btn full"><i class="fa-solid fa-right-to-bracket"></i> Masuk sebagai Admin</button>
+                <div class="demo-cred-box" id="demoCredBox"><small><i class="fa-solid fa-key"></i> Akun bawaan</small><code>admin@reizyy.com / admin123</code></div>
+            </form>
+
+        </div>
+    </div>
+
+    <!-- MODAL: VARIAN -->
+    <div class="modal-overlay" id="variantModal" role="dialog" aria-modal="true">
+        <div class="island-modal-card">
+            <div class="modal-top-notch"></div>
+            <div class="modal-header"><h3 id="variantModalTitle">Pilih varian</h3><button type="button" class="modal-close" data-close="variantModal" aria-label="Tutup">&times;</button></div>
+            <div class="form-group"><label for="variantSelect">Varian / ukuran</label><select id="variantSelect" class="glass-input"></select></div>
+            <button type="button" class="island-action-btn full" id="btnConfirmVariant" style="margin-top:16px"><i class="fa-solid fa-cart-plus"></i> Tambah ke keranjang</button>
+        </div>
+    </div>
+
+    <!-- MODAL: PEMBAYARAN -->
+    <div class="modal-overlay" id="paymentModal" role="dialog" aria-modal="true">
+        <div class="island-modal-card">
+            <div class="modal-top-notch"></div>
+            <div class="modal-header"><h3><i class="fa-solid fa-credit-card"></i> Pembayaran</h3><button type="button" class="modal-close" data-close="paymentModal" aria-label="Tutup">&times;</button></div>
+            <div class="payment-bill-box"><small>Total tagihan</small><h2 id="modalTotal">Rp 0</h2></div>
+            <div class="pay-method-switch">
+                <label class="pay-option active"><input type="radio" name="payMethod" value="Cash" checked><i class="fa-solid fa-money-bill-wave"></i> Tunai</label>
+                <label class="pay-option"><input type="radio" name="payMethod" value="QRIS"><i class="fa-solid fa-qrcode"></i> QRIS</label>
+            </div>
+            <div id="cashSection">
+                <div class="form-group"><label for="cashAmount">Uang diterima</label><input type="number" id="cashAmount" class="glass-input" min="0"></div>
+                <div class="quick-cash-row" style="margin:10px 0">
+                    <button type="button" class="btn-quick" data-val="exact">Pas</button>
+                    <button type="button" class="btn-quick" data-val="50000">50rb</button>
+                    <button type="button" class="btn-quick" data-val="100000">100rb</button>
+                    <button type="button" class="btn-quick" data-val="500000">500rb</button>
+                </div>
+                <div class="change-banner"><span>Kembalian</span><strong id="changeAmount">Rp 0</strong></div>
+            </div>
+            <div class="qris-panel" id="qrisSection" hidden>
+                <div class="qris-badge"><i class="fa-solid fa-circle-check"></i> Pindai dengan aplikasi pembayaran apa pun</div>
+                <div class="qris-code-box"><i class="fa-solid fa-qrcode" style="font-size:6rem"></i><small id="qrisRefCode">QRIS</small></div>
+            </div>
+            <button type="button" class="island-action-btn full success" id="btnConfirmPay"><i class="fa-solid fa-circle-check"></i> Selesaikan pembayaran</button>
+        </div>
+    </div>
+
+    <!-- MODAL: STRUK -->
+    <div class="modal-overlay" id="receiptModal" role="dialog" aria-modal="true">
+        <div class="island-modal-card">
+            <div class="modal-top-notch"></div>
+            <div class="modal-header"><h3><i class="fa-solid fa-receipt"></i> Struk digital</h3><button type="button" class="modal-close" data-close="receiptModal" aria-label="Tutup">&times;</button></div>
+            <div class="receipt-paper" id="thermalReceiptContent">
+                <div class="rc-center"><strong id="rcStoreName"></strong><br><span id="rcStoreAddress"></span></div><hr>
+                <div class="rc-line"><span>No</span><span id="rcTrxId"></span></div>
+                <div class="rc-line"><span>Waktu</span><span id="rcDateTime"></span></div>
+                <div class="rc-line"><span>Kasir</span><span id="rcCashierName"></span></div>
+                <div class="rc-line"><span>Pelanggan</span><span id="rcCustomer"></span></div><hr>
+                <div id="rcItemsList"></div><hr>
+                <div class="rc-line"><span>Subtotal</span><span id="rcSubtotal"></span></div>
+                <div class="rc-line" id="rcRowDiscount" hidden><span>Diskon</span><span id="rcDiscount"></span></div>
+                <div class="rc-line"><span>Pajak</span><span id="rcTax"></span></div>
+                <div class="rc-line" id="rcRowService" hidden><span>Layanan</span><span id="rcService"></span></div>
+                <div class="rc-line" id="rcRowRounding" hidden><span>Pembulatan</span><span id="rcRounding"></span></div>
+                <div class="rc-line bold"><span>Total</span><span id="rcGrandTotal"></span></div><hr>
+                <div class="rc-line"><span>Metode</span><span id="rcPayMethod"></span></div>
+                <div class="rc-line"><span>Bayar</span><span id="rcPaid"></span></div>
+                <div class="rc-line"><span>Kembali</span><span id="rcChange"></span></div><hr>
+                <div class="rc-center" id="rcFooter">Terima kasih, sampai jumpa di lintasan!</div>
+            </div>
+            <button type="button" class="island-action-btn full" id="btnPrintReceipt"><i class="fa-solid fa-print"></i> Cetak struk</button>
+        </div>
+    </div>
+
+    <!-- MODAL: PRODUK -->
+    <div class="modal-overlay" id="productFormModal" role="dialog" aria-modal="true">
+        <div class="island-modal-card product-modal">
+            <div class="modal-top-notch"></div>
+            <div class="modal-header"><h3 id="productFormTitle">Tambah produk</h3><button type="button" class="modal-close" data-close="productFormModal" aria-label="Tutup">&times;</button></div>
+            <form id="productCrudForm" class="form-stack" novalidate>
+                <input type="hidden" id="prodId">
+                <div class="form-group"><label for="prodName">Nama produk</label><input class="glass-input" id="prodName" required></div>
+                <div class="form-group"><label for="prodCategory">Kategori</label>
+                    <select class="glass-input" id="prodCategory"><option value="apparel">Apparel</option><option value="alat">Alat olahraga</option><option value="aksesoris">Aksesoris</option></select></div>
+                <div class="form-group"><label for="prodPrice">Harga (Rp)</label><input class="glass-input" id="prodPrice" type="number" min="1000" required></div>
+                <div class="form-group"><label for="prodIcon">Ikon</label>
+                    <select class="glass-input" id="prodIcon"><option value="fa-shirt">Kaos</option><option value="fa-shoe-prints">Sepatu</option><option value="fa-futbol">Bola</option><option value="fa-dumbbell">Dumbbell</option><option value="fa-bottle-water">Botol</option><option value="fa-bag-shopping">Tas</option></select></div>
+                <div class="form-group"><label>Gambar produk</label>
+                    <div class="img-pick">
+                        <div class="img-preview" id="prodImgPreview"><i class="fa-regular fa-image"></i></div>
+                        <div class="img-pick-actions">
+                            <label class="island-action-btn secondary" for="prodImageFile"><i class="fa-solid fa-image"></i> Pilih gambar</label>
+                            <input type="file" id="prodImageFile" accept="image/*" hidden>
+                            <button type="button" class="tbl-btn danger" id="btnRemoveProdImage" hidden>Hapus gambar</button>
+                            <small class="muted-note">Otomatis diperkecil agar ringan.</small>
+                        </div>
+                    </div>
+                    <input type="hidden" id="prodImageData">
+                </div>
+                <div class="form-group"><label for="prodDesc">Deskripsi singkat</label><input class="glass-input" id="prodDesc" maxlength="90" placeholder="Contoh: Bahan Dry-Fit anti-gerah"></div>
+                <div class="form-group"><label for="prodVariants">Varian (opsional, satu per baris: Nama | Harga)</label><textarea class="glass-input" id="prodVariants" rows="3" placeholder="Ukuran L | 160000"></textarea></div>
+                <button type="submit" class="island-action-btn full success"><i class="fa-solid fa-floppy-disk"></i> Simpan produk</button>
+                <button type="button" class="island-action-btn danger full" id="btnDeleteProduct" hidden><i class="fa-solid fa-trash"></i> Hapus produk</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="island-toast" id="islandToast" data-type="success" role="status" aria-live="polite">
+        <i id="toastIcon" class="fa-solid fa-circle-check"></i><span id="toastMessage"></span>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js" defer></script>
+    <script src="script.js"></script>
+</body>
+</html>
